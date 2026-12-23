@@ -1,16 +1,15 @@
 import path from "path";
+import { defineConfig } from "vite";
 import cssInjectedByJsPlugin from "vite-plugin-css-injected-by-js";
-import * as pkg from "./package.json";
-import terser from '@rollup/plugin-terser';
+import pkg from "./package.json" with { type: 'json' };
 
-const NODE_ENV = process.argv.mode || "development";
 const VERSION = pkg.version;
 
-export default {
+export default defineConfig(({ mode }) => ({
   build: {
     lib: {
       name: "TextElement",
-      entry: path.resolve(__dirname, "src", "text-element.js"),
+      entry: path.resolve(import.meta.dirname, "src", "text-element.js"),
       formats: [ "cjs", "umd", "es", "iife" ],
       fileName: (format, chunk) => {
         switch(format) {
@@ -27,18 +26,21 @@ export default {
         }
       }
     },
-    minify: true,
-    rollupOptions: {
-      plugins: [terser({
-          keep_classnames: true,  // 🛡️ Prevents class mangling
-          keep_fnames: true       // 🛡️ Prevents function name mangling
-        })]
+    // terser is the only minifier: Vite's default one would rename the classes before terser sees them
+    minify: 'terser',
+    terserOptions: {
+      keep_classnames: true,  // 🛡️ Prevents class mangling
+      keep_fnames: true,      // 🛡️ Prevents function name mangling
+      mangle: {
+        // Rolldown emits this class as an anonymous class held in a variable, so the variable name must be kept
+        reserved: [ 'DisabledParagraph' ]
+      }
     }
   },
   define: {
     'process.env.VERSION': JSON.stringify(VERSION),
-    NODE_ENV: JSON.stringify(NODE_ENV),
+    NODE_ENV: JSON.stringify(mode),
     VERSION: JSON.stringify(VERSION),
   },
   plugins: [cssInjectedByJsPlugin()],
-};
+}));

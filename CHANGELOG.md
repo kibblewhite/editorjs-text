@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.0.4 (2026-12-23)
+
+### Bug Fixes
+
+- **Fixed read-only mode when `DisabledParagraph` is used** — `DisabledParagraph` now declares read-only support, so `editor.readOnly.toggle(true)` no longer throws
+- **Fixed class names in the built files** — `TextElement` and `DisabledParagraph` keep their names instead of being shortened
+- **Fixed `NODE_ENV` in `vite.config.js`** — it now follows the Vite mode instead of always being `development`
+
+### Build & Dependencies
+
+- Upgraded Vite 8.0.2 to **8.4.5** (fixes a critical dev server vulnerability, among others)
+- Upgraded `vite-plugin-css-injected-by-js` 4.0.1 to **5.0.3**
+- Replaced `@rollup/plugin-terser` with Vite's own terser support (`terser` **5.51.4**)
+- Refreshed all transitive dependencies in `package-lock.json` and `yarn.lock`
+- Updated the GitHub Actions workflows to Node.js 26 and the current major version of each action
+- npm publishing now uses trusted publishing instead of an npm token
+
 ## 1.0.3 (2026-03-24)
 
 ### Features

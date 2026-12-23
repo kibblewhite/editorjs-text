@@ -11,6 +11,7 @@ import { IconText } from '@codexteam/icons'
 class DisabledParagraph {
   static get toolbox() { return null; }
   static get pasteConfig() { return false; }
+  static get isReadOnlySupported() { return true; }
   render() { return document.createElement('div'); }
   save() { return {}; }
 }
